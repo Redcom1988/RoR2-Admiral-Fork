@@ -20,6 +20,11 @@ namespace ThinkInvisible.Admiral {
         [AutoConfig("Fire rate of T.Beacon: Shocking.",
             AutoConfigFlags.None, 0f, float.MaxValue)]
         public float shockRate {get; private set;} = 0.95f;
+
+        [AutoConfigRoOSlider("{0:N0} m", 0f, 100f)]
+        [AutoConfig("Shock radius of T.Beacon: Shocking.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float shockRadius {get; private set;} = 10f;
         
         public override string enabledConfigDescription => "Contains config for the T.Beacon: Shocking submodule of Modules.BeaconRebalance. Replaces Beacon: Shocking.";
         public override bool managedEnable => false;
@@ -95,6 +100,11 @@ namespace ThinkInvisible.Admiral {
         }
 
         public class EntStateShockingMainState : ShockZoneMainState {
+            public override void OnEnter() {
+                ShockZoneMainState.shockRadius = ShockBeacon.instance.shockRadius;
+                base.OnEnter();
+            }
+
 		    public override void FixedUpdate() {
 			    fixedAge += Time.fixedDeltaTime;
 			    shockTimer += Time.fixedDeltaTime;

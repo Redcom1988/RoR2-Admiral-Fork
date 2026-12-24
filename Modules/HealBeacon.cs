@@ -16,6 +16,21 @@ namespace ThinkInvisible.Admiral {
             AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
         public float skillRecharge {get; private set;} = 40f;
 
+        [AutoConfigRoOSlider("{0:N0} m", 0f, 100f)]
+        [AutoConfig("Healing radius of T.Beacon: Healing.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float healRadius {get; private set;} = 10f;
+
+        [AutoConfigRoOSlider("{0:P1}", 0f, 1f)]
+        [AutoConfig("Fraction of maximum health healed per heal tick.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float healFraction {get; private set;} = 0.02f;
+
+        [AutoConfigRoOSlider("{0:N2} s", 0.05f, 5f)]
+        [AutoConfig("Time between heal ticks of T.Beacon: Healing.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float healInterval {get; private set;} = 0.2f;
+
         public override string enabledConfigDescription => "Contains config for the T.Beacon: Healing submodule of Modules.BeaconRebalance. Replaces Beacon: Healing.";
         public override bool managedEnable => false;
 
@@ -46,7 +61,7 @@ namespace ThinkInvisible.Admiral {
 
             LanguageAPI.Add(skillDef.skillNameToken, "T.Beacon: Healing");
             LanguageAPI.Add(skillDef.skillDescriptionToken,
-                "<style=cIsUtility>Temporary beacon</style>. <style=cIsHealing>Heal</style> all nearby allies for <style=cIsHealing>10%</style> of their <style=cIsHealing>maximum health</style> every second.");
+                "<style=cIsUtility>Temporary beacon</style>. <style=cIsHealing>Heal</style> all nearby allies continuously for a fraction of their <style=cIsHealing>maximum health</style>.");
 
             ContentAddition.AddSkillDef(skillDef);
 
@@ -93,6 +108,16 @@ namespace ThinkInvisible.Admiral {
 
         public class EntStateHealingMainState : HealZoneMainState {
             public override bool shouldShowEnergy => true;
+
+            public override void OnEnter() {
+                var ward = healZonePrefab ? healZonePrefab.GetComponent<HealingWard>() : null;
+                if(ward) {
+                    ward.radius = HealBeacon.instance.healRadius;
+                    ward.healFraction = HealBeacon.instance.healFraction;
+                    ward.interval = HealBeacon.instance.healInterval;
+                }
+                base.OnEnter();
+            }
         }
     }
 }

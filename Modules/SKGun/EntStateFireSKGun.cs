@@ -12,20 +12,21 @@ namespace ThinkInvisible.Admiral {
         bool usedAllAmmo;
 
         public override void OnEnter() {
-            isCharged = characterBody.spreadBloomAngle <= 2f;
+            isCharged = characterBody.spreadBloomAngle <= SKGunSkill.instance.chargedBloomThreshold;
             base.OnEnter();
 
+            var reloadSpeed = SKGunSkill.instance.attackSpeedAffectsReload ? attackSpeedStat : 1f;
             if(isCharged || skillLocator.primary.stock == 0) {
                 usedAllAmmo = true;
 
                 skillLocator.primary.stock = 0;
-                skillLocator.primary.rechargeStopwatch = SKGunSkill.recoveryTime - SKGunSkill.fullReloadTime / attackSpeedStat;
-                duration = SKGunSkill.fullReloadTime / attackSpeedStat;
-                firingDelay = (isCharged ? 0.35f : 0.2f) / attackSpeedStat;
+                skillLocator.primary.rechargeStopwatch = SKGunSkill.instance.recoveryTime - SKGunSkill.instance.fullReloadTime / reloadSpeed;
+                duration = SKGunSkill.instance.fullReloadTime / reloadSpeed;
+                firingDelay = (isCharged ? SKGunSkill.instance.chargedFiringDelay : SKGunSkill.instance.orbFiringDelay) / reloadSpeed;
                 outer.commonComponents.characterBody.AddTimedBuff(SKGunSkill.instance.slowSkillDebuff, duration);
             } else {
-                skillLocator.primary.rechargeStopwatch = SKGunSkill.recoveryTime * (1f - 1f / attackSpeedStat);
-                duration = SKGunSkill.recoveryTime / attackSpeedStat;
+                skillLocator.primary.rechargeStopwatch = SKGunSkill.instance.recoveryTime * (1f - 1f / reloadSpeed);
+                duration = SKGunSkill.instance.recoveryTime / reloadSpeed;
                 firingDelay = 0f;
             }
 
@@ -59,14 +60,14 @@ namespace ThinkInvisible.Admiral {
             var aimRay = GetAimRay();
 
             if(usedAllAmmo && outer.commonComponents.characterMotor)
-                outer.commonComponents.characterMotor.ApplyForce(outer.commonComponents.characterMotor.mass * (isCharged ? -35f : -20f) * aimRay.direction, true, false);
+                outer.commonComponents.characterMotor.ApplyForce(outer.commonComponents.characterMotor.mass * (isCharged ? -SKGunSkill.instance.chargedRecoil : -SKGunSkill.instance.finalOrbRecoil) * aimRay.direction, true, false);
             
             if(!isAuthority) return;
 
             ProjectileManager.instance.FireProjectile(isCharged ? SKGunSkill.instance.chargedProjectilePrefab : SKGunSkill.instance.projectilePrefab,
                 aimRay.origin, Util.QuaternionSafeLookRotation(aimRay.direction),
                 gameObject,
-                damageStat * (isCharged ? 18f : (usedAllAmmo ? 8f : 5f)),
+                damageStat * (isCharged ? SKGunSkill.instance.chargedDamage : (usedAllAmmo ? SKGunSkill.instance.finalOrbDamage : SKGunSkill.instance.orbDamage)),
                 isCharged ? 2f : 10f, Util.CheckRoll(critStat, characterBody.master));
         }
 

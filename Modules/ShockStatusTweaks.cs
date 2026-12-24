@@ -39,6 +39,11 @@ namespace ThinkInvisible.Admiral {
             AutoConfigFlags.None)]
         public bool doThresholdTweak {get; private set;} = true;
 
+        [AutoConfigRoOSlider("{0:N0}x", 0f, 1000f)]
+        [AutoConfig("Health fraction threshold at which a Shocked enemy breaks free when DoThresholdTweak is enabled. Vanilla is much lower; 100 is effectively never.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float thresholdHealthFraction {get; private set;} = 100f;
+
         public override string enabledConfigDescription => "Removes the health threshold from the Shocked status and causes it to deal AoE damage based on victim max health.";
         public override AutoConfigUpdateActionTypes enabledConfigUpdateActionTypes => AutoConfigUpdateActionTypes.InvalidateLanguage;
 
@@ -78,7 +83,7 @@ namespace ThinkInvisible.Admiral {
         private void On_ShockStateOnEnter(On.EntityStates.ShockState.orig_OnEnter orig, EntityStates.ShockState self) {
             orig(self);
             if(doThresholdTweak)
-                self.healthFractionToForceExit = 100f;
+                self.healthFractionToForceExit = thresholdHealthFraction;
         }
 
         private void On_ShockStateFixedUpdate(On.EntityStates.ShockState.orig_FixedUpdate orig, EntityStates.ShockState self) {

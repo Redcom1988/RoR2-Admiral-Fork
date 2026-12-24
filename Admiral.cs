@@ -12,9 +12,9 @@ namespace ThinkInvisible.Admiral {
     [BepInDependency("com.rune580.riskofoptions", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInPlugin(ModGuid, ModName, ModVer)]
     public class AdmiralPlugin:BaseUnityPlugin {
-        public const string ModVer = "3.0.0";
-        public const string ModName = "Admiral";
-        public const string ModGuid = "com.ThinkInvisible.Admiral";
+        public const string ModVer = "3.1.0";
+        public const string ModName = "Admiral-fork";
+        public const string ModGuid = "com.Redcom1988.AdmiralFork";
         
         internal static BepInEx.Logging.ManualLogSource _logger;
         internal static AssetBundle resources;
@@ -34,9 +34,9 @@ namespace ThinkInvisible.Admiral {
             Module.SetupModuleClass();
             
             allModules = Module.InitModules(new Module.ModInfo {
-                displayName = "Admiral",
-                longIdentifier = "Admiral",
-                shortIdentifier = "ADML",
+                displayName = "Admiral-fork",
+                longIdentifier = "AdmiralFork",
+                shortIdentifier = "ADMF",
                 mainConfigFile = cfgFile
             });
 

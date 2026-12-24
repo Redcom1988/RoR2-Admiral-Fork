@@ -3,6 +3,9 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
 	<LangVersion>9</LangVersion>
+    <AssemblyName>Admiral-fork</AssemblyName>
+    <RootNamespace>Admiral</RootNamespace>
+    <ModVersion>3.1.0</ModVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
@@ -41,7 +44,7 @@
   </ItemGroup>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="if not exist &quot;$(ProjectDir)Build\$(ProjectName)\&quot; mkdir &quot;$(ProjectDir)Build\$(ProjectName)&quot;&#xD;&#xA;xcopy &quot;$(TargetPath)&quot; &quot;$(ProjectDir)Build\$(ProjectName)&quot; /Y&#xD;&#xA;xcopy &quot;$(ProjectDir)ModMeta&quot; &quot;$(ProjectDir)Build\$(ProjectName)&quot; /Y" />
+    <Exec Command="if not exist &quot;$(ProjectDir)Build\$(AssemblyName)\&quot; mkdir &quot;$(ProjectDir)Build\$(AssemblyName)&quot;&#xD;&#xA;xcopy &quot;$(TargetPath)&quot; &quot;$(ProjectDir)Build\$(AssemblyName)&quot; /Y&#xD;&#xA;xcopy &quot;$(ProjectDir)ModMeta&quot; &quot;$(ProjectDir)Build\$(AssemblyName)&quot; /Y&#xD;&#xA;copy /Y &quot;$(ProjectDir)changelog.md&quot; &quot;$(ProjectDir)Build\$(AssemblyName)\CHANGELOG.md&quot;&#xD;&#xA;powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;Compress-Archive -Path '$(ProjectDir)Build\$(AssemblyName)\*' -DestinationPath '$(ProjectDir)Build\$(AssemblyName)-$(ModVersion).zip' -Force&quot;" />
   </Target>
 
 </Project>

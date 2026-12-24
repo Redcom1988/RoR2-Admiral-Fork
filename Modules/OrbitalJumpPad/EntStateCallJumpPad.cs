@@ -11,13 +11,13 @@ namespace ThinkInvisible.Admiral {
 				case 0:
 					var ns2 = new CallAirstrike2();
 					ns2.projectilePrefab = OrbitalJumpPadSkill.instance.jumpPadPrefabProj2;
-					ns2.maxDistance = 100;
+					ns2.maxDistance = OrbitalJumpPadSkill.instance.skillRange;
 					this.outer.SetNextState(ns2);
 					return;
 				case 1:
 					var ns1 = new CallAirstrike1();
 					ns1.projectilePrefab = OrbitalJumpPadSkill.instance.jumpPadPrefabProj1;
-					ns1.maxDistance = 100;
+					ns1.maxDistance = OrbitalJumpPadSkill.instance.skillRange;
 					this.outer.SetNextState(ns1);
 					return;
 				default:

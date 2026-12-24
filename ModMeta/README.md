@@ -1,6 +1,6 @@
-# Admiral
+# Admiral-fork
 
-## Description
+This is a fork of [Admiral](https://github.com/ThinkInvis/RoR2-Admiral) by **ThinkInvisible**. All original code, design, and content belong to ThinkInvisible. This fork adds more config options and a T.Beacon: Hacking module. See the fork repository for details: https://github.com/Redcom1988/RoR2-Admiral-Fork
 
 A sweeping overhaul for Captain. This mod is split into several mostly-independent modules, including:
 
@@ -10,6 +10,9 @@ Removes damage falloff from Vulcan Shotgun, making the charged fire mode more us
 
 Configurable:
 - Pellet count. Defaults to 6.
+- Damage multiplier. Defaults to 100% (vanilla 120% per pellet).
+- Spread multiplier. Defaults to 100%.
+- Whether to remove damage falloff. Defaults to enabled.
 
 ### Vulcan Shotgun Autofire
 
@@ -23,6 +26,9 @@ Configurable:
 
 Makes Orbital Probe and Beacons (whether new or original) usable in every Hidden Realm, except for Bazaar.
 
+Configurable:
+- Comma-separated list of blocked scene names. Defaults to `bazaar`. Leave empty to allow everywhere.
+
 ### Shock Status Tweaks
 
 Greatly increases the damage threshold for breaking the Shocked status, to the point where it's effectively removed. Also causes Shocked to deal ~20% of the victim's maximum health per second as damage to its allies within 15 meters, targeting and firing randomly.
@@ -30,6 +36,7 @@ Greatly increases the damage threshold for breaking the Shocked status, to the p
 Configurable:
 - Fire chance per frame, damage, proc coefficient, and range of Shocked AoE. Defaults to 3.3% chance, 2% max health, 0.1 proc coefficient, 15 m range.
 - Whether to apply the stunbreak threshold tweak. Defaults to enabled.
+- Health fraction threshold used by the stunbreak tweak. Defaults to 100x.
 
 ### Valiant Blaster
 
@@ -38,8 +45,13 @@ A new Primary skill variant (same slot as Vulcan Shotgun). Rapidly fires a combo
 Unlock by getting 600 TOTAL hits with Vulcan Shotgun.
 
 Configurable:
-- Whether reload speed increases with attack speed.
+- Reload speed scaling with attack speed. Defaults to enabled.
 - Minimum time required to fully charge (allows firing uncharged shots with high attack speed). Defaults to 0.5 sec.
+- Stock recovery time, full reload time, maximum stock. Default to 0.5 sec, 1.25 sec, 3.
+- Uncharged and charged projectile speed, lifetime, collision radius, blast radius, and blast damage coefficient.
+- Uncharged, third-orb, and charged damage multipliers. Default to 5x, 8x, 18x.
+- Firing delays, recoil forces, charged bloom threshold, and reload debuff stats.
+- Total Vulcan Shotgun hits needed to unlock. Defaults to 600.
 
 ### Catalyzer Dart
 
@@ -51,6 +63,8 @@ Configurable:
 - Cooldown of the Catalyzer Dart skill. Defaults to 8 sec.
 - Fraction of remaining DoT damage dealt. Defaults to 300%.
 - Fraction of base damage dealt per non-DoT debuff. Defaults to 1x500%.
+- Projectile blast radius. Defaults to 1 m.
+- Enemies that must be killed by the same Shocked victim to unlock. Defaults to 6.
 
 ### Orbital Jump Pad
 
@@ -64,6 +78,9 @@ Configurable:
 - Maximum range of the Orbital Jump Pad skill. Defaults to 80 m.
 - Whether to have 2 base stock and recharge, versus 1. Defaults to enabled.
 - Whether to show trajectory previews (clientside). Defaults to enabled.
+- Arc preview peak height and point count. Default to 5 m and 32.
+- Impact damage, radius, and lifetime for both jump pad terminals.
+- Victim speed and distance thresholds for unlocking. Default to 20 m/s and 4 m.
 
 ### Beacon Rebalance
 
@@ -71,13 +88,19 @@ Makes beacons no longer limited to one use per stage. Instead, they have individ
 
 Configurable:
 - Strength of cooldown reduction resistance. Defaults to 50%.
+- Strength of restock resistance. Defaults to 50%.
 - Whether to keep vanilla beacons available. Defaults to disabled.
+- Extra lifetime added for drop animation. Defaults to 4 sec.
+- Expiry explosion scale. Defaults to 5.
 
 #### Beacon: Healing
 
 Configurable:
 - Cannot be individually disabled.
-- Cooldown and lifetime. Defaults to 20 sec, 40 sec.
+- Cooldown and lifetime. Defaults to 40 sec, 20 sec.
+- Heal radius. Defaults to 10 m.
+- Heal fraction per tick. Defaults to 2%.
+- Tick interval. Defaults to 0.2 sec.
 
 #### Beacon: Shocking
 
@@ -85,8 +108,9 @@ Now fires once every 0.95 seconds (up from Lots Slower) to compensate for the lo
 
 Configurable:
 - Cannot be individually disabled.
-- Cooldown and lifetime. Defaults to 8 sec, 24 sec.
+- Cooldown and lifetime. Defaults to 24 sec, 8 sec.
 - Time between pulses. Defaults to 0.95 sec.
+- Shock radius. Defaults to 10 m.
 
 #### Beacon: Resupply
 
@@ -94,10 +118,12 @@ REPLACED with Beacon: Rejuvenator. Beacon: Rejuvenator can be interacted with to
 
 Configurable:
 - Cannot be individually disabled.
-- Cooldown and lifetime. Defaults to 20 sec, 50 sec.
+- Cooldown and lifetime. Defaults to 50 sec, 20 sec.
 - Additional skill recharge rate provided by Stimmed. Defaults to 50%.
 - Option to revert to old behavior of being a buff ward instead of an interactable dispenser.
 - Option to limit number of shared charges to 3 (infinite by default).
+- Buff zone radius, interval, and buff duration. Default to 10 m, 1 sec, 1 sec.
+- Energy consumed per interaction when limited. Defaults to 33.
 
 #### Beacon: Stasis
 
@@ -105,8 +131,22 @@ New skill which does not replace a vanilla Beacon. Beacon: Stasis time-freezes a
 
 Configurable:
 - Cannot be individually disabled.
-- Cooldown and lifetime. Defaults to 15 sec, 40 sec.
+- Cooldown and lifetime. Defaults to 40 sec, 15 sec.
 - Radius of the stasis zone. Defaults to 15 m.
+- Freeze duration and zone refresh interval. Defaults to 2 sec.
+
+#### Beacon: Hacking
+
+Uses the vanilla Hacking beacon to hack the nearest purchasable interactable for free after a delay. Replaces Beacon: Hacking.
+
+Configurable:
+- Cannot be individually disabled.
+- Cooldown and lifetime. Defaults to 40 sec, 20 sec.
+- Scan radius. Defaults to 10 m.
+- Scan interval. Defaults to 4 sec.
+- Hack duration for the reference gold cost. Defaults to 3 sec.
+- Reference gold cost. Defaults to 25.
+- Unlock effect duration. Defaults to 1 sec.
 
 ## Issues/TODO
 
@@ -120,7 +160,11 @@ Configurable:
 
 ## Changelog
 
-The 5 latest updates are listed below. For a full changelog, see: https://github.com/ThinkInvis/RoR2-Admiral/blob/master/changelog.md
+The 5 latest updates are listed below. For a full changelog, see: https://github.com/Redcom1988/RoR2-Admiral-Fork/blob/master/changelog.md
+
+**3.1.0**
+
+- Fork release. Adds T.Beacon: Hacking and makes many previously hardcoded values configurable. See full changelog.
 
 **3.0.0**
 

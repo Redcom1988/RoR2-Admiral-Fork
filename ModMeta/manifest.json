@@ -1,8 +1,8 @@
 {
-  "name": "Admiral",
-  "version_number": "3.0.0",
-  "website_url": "https://github.com/ThinkInvis/RoR2-Admiral",
-  "description": "A character overhaul, because the Captain's due for a promotion.",
+  "name": "Admiral-fork",
+  "version_number": "3.1.0",
+  "website_url": "https://github.com/Redcom1988/RoR2-Admiral-Fork",
+  "description": "Fork of Admiral by ThinkInvisible. A character overhaul for Captain, with extra configs and a Hacking beacon.",
   "dependencies": [
     "bbepis-BepInExPack-5.4.2103",
     "RiskofThunder-R2API_Core-5.3.0",

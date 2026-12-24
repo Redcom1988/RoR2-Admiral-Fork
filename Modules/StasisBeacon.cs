@@ -18,10 +18,18 @@ namespace ThinkInvisible.Admiral {
             AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
         public float skillRecharge {get; private set;} = 40f;
 
+        [AutoConfigRoOSlider("{0:N0} m", 0f, 100f)]
+        [AutoConfig("Radius of the stasis zone.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float skillRadius {get; private set;} = 15f;
+
+        [AutoConfigRoOSlider("{0:N1} s", 0.1f, 30f)]
+        [AutoConfig("Duration of each stasis freeze application. Also controls the zone's buff refresh interval.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float stasisInterval {get; private set;} = 2f;
+
         public override string enabledConfigDescription => "Contains config for the T.Beacon: Stasis submodule of Modules.BeaconRebalance. Does not replace a vanilla beacon.";
         public override bool managedEnable => false;
-
-        private const float _STASIS_INTERVAL = 2f;
 
         private GameObject stasisWardPrefab;
 
@@ -84,9 +92,9 @@ namespace ThinkInvisible.Admiral {
             var eqprestWard = chwPrefab.AddComponent<BuffWard>();
             eqprestWard.invertTeamFilter = true;
             eqprestWard.buffDef = stasisDebuff;
-            eqprestWard.buffDuration = _STASIS_INTERVAL;
-            eqprestWard.radius = 15f;
-            eqprestWard.interval = _STASIS_INTERVAL;
+            eqprestWard.buffDuration = stasisInterval;
+            eqprestWard.radius = skillRadius;
+            eqprestWard.interval = stasisInterval;
             eqprestWard.rangeIndicator = indic;
 
             indic.Find("IndicatorRing").GetComponent<MeshRenderer>().material.SetColor("_TintColor", new Color(0.5f, 0.5f, 1f, 1f));
@@ -126,7 +134,7 @@ namespace ThinkInvisible.Admiral {
                 var sSOHComponent = self.GetComponent<SetStateOnHurt>();
                 if(sSOHComponent) {
                     if(!sSOHComponent.canBeFrozen) return;
-                    sSOHComponent.SetFrozen(_STASIS_INTERVAL);
+                    sSOHComponent.SetFrozen(StasisBeacon.instance.stasisInterval);
                 } else return;
             }
             orig(self, buffType);

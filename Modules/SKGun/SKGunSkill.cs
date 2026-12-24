@@ -14,8 +14,20 @@ using UnityEngine.AddressableAssets;
 
 namespace ThinkInvisible.Admiral {
     public class SKGunSkill : Module<SKGunSkill> {
-        public const float recoveryTime = 0.5f;
-        public const float fullReloadTime = 1.25f;
+        [AutoConfigRoOSlider("{0:N2} s", 0f, 10f)]
+        [AutoConfig("Stock recharge time of Valiant Blaster.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float recoveryTime {get; private set;} = 0.5f;
+
+        [AutoConfigRoOSlider("{0:N2} s", 0f, 10f)]
+        [AutoConfig("Time needed to reload after the third orb or a charged shot.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float fullReloadTime {get; private set;} = 1.25f;
+
+        [AutoConfigRoOIntSlider("{0:N0}", 1, 30)]
+        [AutoConfig("Maximum stock of Valiant Blaster.",
+            AutoConfigFlags.DeferForever, 1, int.MaxValue)]
+        public int maxStock {get; private set;} = 3;
 
         [AutoConfigRoOCheckbox()]
         [AutoConfig("If false, Valiant Blaster reload rate will not increase with attack speed.",
@@ -26,6 +38,121 @@ namespace ThinkInvisible.Admiral {
         [AutoConfig("Minimum time required to fully charge Valiant Blaster (does not affect base charge time, only attack speed scaling).",
             AutoConfigFlags.None)]
         public float minChargeTime {get; private set;} = 0.5f;
+
+        [AutoConfigRoOSlider("{0:N0} m/s", 0f, 300f)]
+        [AutoConfig("Speed of uncharged Valiant Blaster orbs.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float orbProjectileSpeed {get; private set;} = 35f;
+
+        [AutoConfigRoOSlider("{0:N1} s", 0f, 30f)]
+        [AutoConfig("Lifetime of uncharged Valiant Blaster orbs.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float orbProjectileLifetime {get; private set;} = 3f;
+
+        [AutoConfigRoOSlider("{0:N2} m", 0f, 5f)]
+        [AutoConfig("Collision radius of uncharged Valiant Blaster orbs.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float orbProjectileRadius {get; private set;} = 0.25f;
+
+        [AutoConfigRoOSlider("{0:N0} m", 0f, 50f)]
+        [AutoConfig("Explosion radius of uncharged Valiant Blaster orbs.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float orbBlastRadius {get; private set;} = 5f;
+
+        [AutoConfigRoOSlider("{0:N2}", 0f, 10f)]
+        [AutoConfig("Explosion damage multiplier for uncharged Valiant Blaster orbs.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float orbBlastDamageCoefficient {get; private set;} = 1f;
+
+        [AutoConfigRoOSlider("{0:N0} m/s", 0f, 300f)]
+        [AutoConfig("Speed of charged Valiant Blaster orbs.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float chargedProjectileSpeed {get; private set;} = 150f;
+
+        [AutoConfigRoOSlider("{0:N1} s", 0f, 30f)]
+        [AutoConfig("Lifetime of charged Valiant Blaster orbs.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float chargedProjectileLifetime {get; private set;} = 3f;
+
+        [AutoConfigRoOSlider("{0:N2} m", 0f, 5f)]
+        [AutoConfig("Collision radius of charged Valiant Blaster orbs.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float chargedProjectileRadius {get; private set;} = 0.5f;
+
+        [AutoConfigRoOSlider("{0:N0} m", 0f, 50f)]
+        [AutoConfig("Explosion radius of charged Valiant Blaster orbs.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float chargedBlastRadius {get; private set;} = 12f;
+
+        [AutoConfigRoOSlider("{0:N2}", 0f, 10f)]
+        [AutoConfig("Explosion damage multiplier for charged Valiant Blaster orbs.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float chargedBlastDamageCoefficient {get; private set;} = 1f;
+
+        [AutoConfigRoOSlider("{0:N0}x", 0f, 100f)]
+        [AutoConfig("Damage multiplier of uncharged Valiant Blaster orbs.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float orbDamage {get; private set;} = 5f;
+
+        [AutoConfigRoOSlider("{0:N0}x", 0f, 100f)]
+        [AutoConfig("Damage multiplier of the third Valiant Blaster orb.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float finalOrbDamage {get; private set;} = 8f;
+
+        [AutoConfigRoOSlider("{0:N0}x", 0f, 100f)]
+        [AutoConfig("Damage multiplier of a charged Valiant Blaster shot.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float chargedDamage {get; private set;} = 18f;
+
+        [AutoConfigRoOSlider("{0:N2} s", 0f, 10f)]
+        [AutoConfig("Delay before firing an uncharged Valiant Blaster orb.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float orbFiringDelay {get; private set;} = 0.2f;
+
+        [AutoConfigRoOSlider("{0:N2} s", 0f, 10f)]
+        [AutoConfig("Delay before firing a charged Valiant Blaster shot.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float chargedFiringDelay {get; private set;} = 0.35f;
+
+        [AutoConfigRoOSlider("{0:N0}", 0f, 500f)]
+        [AutoConfig("Recoil force of a charged Valiant Blaster shot.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float chargedRecoil {get; private set;} = 35f;
+
+        [AutoConfigRoOSlider("{0:N0}", 0f, 500f)]
+        [AutoConfig("Recoil force of the third Valiant Blaster orb.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float finalOrbRecoil {get; private set;} = 20f;
+
+        [AutoConfigRoOSlider("{0:N1}", 0f, 45f)]
+        [AutoConfig("Spread bloom angle at or below which Valiant Blaster counts as charged.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float chargedBloomThreshold {get; private set;} = 2f;
+
+        [AutoConfigRoOSlider("{0:N1}", 0f, 20f)]
+        [AutoConfig("Move speed set while reloading after a third orb or charged shot.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float slowMoveSpeed {get; private set;} = 0f;
+
+        [AutoConfigRoOSlider("{0:N0}", 0f, 500f)]
+        [AutoConfig("Acceleration set while reloading after a third orb or charged shot.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float slowAcceleration {get; private set;} = 80f;
+
+        [AutoConfigRoOSlider("{0:N2}", 0f, 50f)]
+        [AutoConfig("Jump power set while reloading after a third orb or charged shot.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float slowJumpPower {get; private set;} = 0f;
+
+        [AutoConfigRoOSlider("{0:N2}", 0f, 50f)]
+        [AutoConfig("Max jump height set while reloading after a third orb or charged shot.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float slowMaxJumpHeight {get; private set;} = 0f;
+
+        [AutoConfigRoOIntSlider("{0:N0}", 1, 5000)]
+        [AutoConfig("Total Vulcan Shotgun hits needed to unlock Valiant Blaster.",
+            AutoConfigFlags.DeferForever, 1, int.MaxValue)]
+        public int unlockHits {get; private set;} = 600;
 
         public override string enabledConfigDescription => "Adds the Valiant Blaster primary skill variant.";
         public override AutoConfigFlags enabledConfigFlags => AutoConfigFlags.DeferForever;
@@ -50,27 +177,28 @@ namespace ThinkInvisible.Admiral {
             var desctoken = "ADMIRAL_SKGUN_SKILL_DESC";
             var namestr = "Valiant Blaster";
             LanguageAPI.Add(nametoken, namestr);
-            //todo: update this from config
-            LanguageAPI.Add(desctoken, "Fire a rapid combo of up to 3 slow-moving explosive orbs for <style=cIsDamage>1x500%, 1x500%, and 1x800% damage</style>. <style=cIsUtility>Fully charge</style> to fire a faster, heavier round for <style=cIsDamage>1x1800% damage</style>. Must <style=cDeath>stand still to reload</style> after firing a 3rd or charged shot -- cancel the combo to stay mobile.");
+            LanguageAPI.Add(desctoken, $"Fire a rapid combo of up to {maxStock} slow-moving explosive orbs for <style=cIsDamage>1x{orbDamage * 100f:N0}%, 1x{orbDamage * 100f:N0}%, and 1x{finalOrbDamage * 100f:N0}% damage</style>. <style=cIsUtility>Fully charge</style> to fire a faster, heavier round for <style=cIsDamage>1x{chargedDamage * 100f:N0}% damage</style>. Must <style=cDeath>stand still to reload</style> after firing a 3rd or charged shot -- cancel the combo to stay mobile.");
 
             chargedProjectilePrefab = CommonCode.ModifyVanillaPrefab(
                 "RoR2/Base/Vagrant/VagrantCannon.prefab",
                 "CaptainSkGunChargedProjectile", true,
                 (projPfbPfb) => {
-                    projPfbPfb.GetComponent<ProjectileSimple>().desiredForwardSpeed = 150f;
-                    projPfbPfb.GetComponent<ProjectileSimple>().lifetime = 3f;
-                    projPfbPfb.GetComponent<ProjectileSimple>().enableVelocityOverLifetime = false;
-                    projPfbPfb.GetComponent<SphereCollider>().radius = 0.5f;
-                    projPfbPfb.GetComponent<ProjectileImpactExplosion>().blastRadius = 12f;
-                    projPfbPfb.GetComponent<ProjectileImpactExplosion>().blastDamageCoefficient = 1f;
-                    projPfbPfb.GetComponent<ProjectileImpactExplosion>().lifetime = 3f;
-                    projPfbPfb.GetComponent<ProjectileImpactExplosion>().bonusBlastForce = Vector3.zero;
-                    var eff = PrefabAPI.InstantiateClone(projPfbPfb.GetComponent<ProjectileImpactExplosion>().impactEffect, "CaptainSkGunChargedImpactEffect", false);
+                    var pSimple = projPfbPfb.GetComponent<ProjectileSimple>();
+                    pSimple.desiredForwardSpeed = chargedProjectileSpeed;
+                    pSimple.lifetime = chargedProjectileLifetime;
+                    pSimple.enableVelocityOverLifetime = false;
+                    projPfbPfb.GetComponent<SphereCollider>().radius = chargedProjectileRadius;
+                    var pExplosion = projPfbPfb.GetComponent<ProjectileImpactExplosion>();
+                    pExplosion.blastRadius = chargedBlastRadius;
+                    pExplosion.blastDamageCoefficient = chargedBlastDamageCoefficient;
+                    pExplosion.lifetime = chargedProjectileLifetime;
+                    pExplosion.bonusBlastForce = Vector3.zero;
+                    var eff = PrefabAPI.InstantiateClone(pExplosion.impactEffect, "CaptainSkGunChargedImpactEffect", false);
                     foreach(Transform c in eff.transform) {
-                        c.localScale *= 12f / 8f;
+                        c.localScale *= chargedBlastRadius / 8f;
                     }
                     ContentAddition.AddEffect(eff);
-                    projPfbPfb.GetComponent<ProjectileImpactExplosion>().impactEffect = eff;
+                    pExplosion.impactEffect = eff;
                     return projPfbPfb;
                 });
 
@@ -80,20 +208,22 @@ namespace ThinkInvisible.Admiral {
                 "RoR2/Base/Vagrant/VagrantCannon.prefab",
                 "CaptainSkGunProjectile", true,
                 (projPfbPfb) => {
-                    projPfbPfb.GetComponent<ProjectileSimple>().desiredForwardSpeed = 35f;
-                    projPfbPfb.GetComponent<ProjectileSimple>().lifetime = 3f;
-                    projPfbPfb.GetComponent<ProjectileSimple>().enableVelocityOverLifetime = false;
-                    projPfbPfb.GetComponent<SphereCollider>().radius = 0.25f;
-                    projPfbPfb.GetComponent<ProjectileImpactExplosion>().blastRadius = 5f;
-                    projPfbPfb.GetComponent<ProjectileImpactExplosion>().blastDamageCoefficient = 1f;
-                    projPfbPfb.GetComponent<ProjectileImpactExplosion>().lifetime = 3f;
-                    projPfbPfb.GetComponent<ProjectileImpactExplosion>().bonusBlastForce = Vector3.zero;
-                    var eff = PrefabAPI.InstantiateClone(projPfbPfb.GetComponent<ProjectileImpactExplosion>().impactEffect, "CaptainSkGunImpactEffect", false);
+                    var pSimple = projPfbPfb.GetComponent<ProjectileSimple>();
+                    pSimple.desiredForwardSpeed = orbProjectileSpeed;
+                    pSimple.lifetime = orbProjectileLifetime;
+                    pSimple.enableVelocityOverLifetime = false;
+                    projPfbPfb.GetComponent<SphereCollider>().radius = orbProjectileRadius;
+                    var pExplosion = projPfbPfb.GetComponent<ProjectileImpactExplosion>();
+                    pExplosion.blastRadius = orbBlastRadius;
+                    pExplosion.blastDamageCoefficient = orbBlastDamageCoefficient;
+                    pExplosion.lifetime = orbProjectileLifetime;
+                    pExplosion.bonusBlastForce = Vector3.zero;
+                    var eff = PrefabAPI.InstantiateClone(pExplosion.impactEffect, "CaptainSkGunImpactEffect", false);
                     foreach(Transform c in eff.transform) {
-                        c.localScale *= 5f / 8f;
+                        c.localScale *= orbBlastRadius / 8f;
                     }
                     ContentAddition.AddEffect(eff);
-                    projPfbPfb.GetComponent<ProjectileImpactExplosion>().impactEffect = eff;
+                    pExplosion.impactEffect = eff;
                     var ghost = PrefabAPI.InstantiateClone(projPfbPfb.GetComponent<ProjectileController>().ghostPrefab, "CaptainSkGunProjectileGhost", false);
                     GameObject.Destroy(ghost.transform.Find("Mesh").GetComponent<ObjectScaleCurve>());
                     ghost.transform.Find("Mesh").localScale = Vector3.one * 2f;
@@ -110,8 +240,8 @@ namespace ThinkInvisible.Admiral {
             skillDef.activationState = chargeEntState;
             skillDef.interruptPriority = InterruptPriority.Skill;
             skillDef.baseRechargeInterval = recoveryTime;
-            skillDef.baseMaxStock = 3;
-            skillDef.rechargeStock = 3;
+            skillDef.baseMaxStock = maxStock;
+            skillDef.rechargeStock = maxStock;
             skillDef.beginSkillCooldownOnSkillEnd = true;
             skillDef.requiredStock = 1;
             skillDef.stockToConsume = 1;
@@ -137,7 +267,7 @@ namespace ThinkInvisible.Admiral {
             unlockable.achievementIcon = AdmiralPlugin.resources.LoadAsset<Sprite>("Assets/Admiral/Textures/Icons/icon_AdmiralSKGunSkill.png");
             ContentAddition.AddUnlockableDef(unlockable);
             LanguageAPI.Add(achiNameToken, "Captain: Well-Seasoned");
-            LanguageAPI.Add(achiDescToken, "As Captain, hit with Vulcan Shotgun 600 TOTAL times.");
+            LanguageAPI.Add(achiDescToken, $"As Captain, hit with Vulcan Shotgun {unlockHits} TOTAL times.");
 
             shotgunKillsStatDef = RoR2.Stats.StatDef.Register("admiralSKGunAchievementProgress", RoR2.Stats.StatRecordType.Sum, RoR2.Stats.StatDataType.ULong, 0);
 
@@ -169,10 +299,10 @@ namespace ThinkInvisible.Admiral {
         private void CharacterBody_RecalculateStats(On.RoR2.CharacterBody.orig_RecalculateStats orig, CharacterBody self) {
             orig(self);
             if(self.HasBuff(slowSkillDebuff)) {
-                self.moveSpeed = 0f;
-                self.acceleration = 80f;
-                self.jumpPower = 0;
-                self.maxJumpHeight = 0;
+                self.moveSpeed = slowMoveSpeed;
+                self.acceleration = slowAcceleration;
+                self.jumpPower = slowJumpPower;
+                self.maxJumpHeight = slowMaxJumpHeight;
             }
         }
     }
@@ -186,7 +316,7 @@ namespace ThinkInvisible.Admiral {
         }
 
         public override float ProgressForAchievement() {
-            return userProfile.statSheet.GetStatValueULong(SKGunSkill.instance.shotgunKillsStatDef)/600f;
+            return userProfile.statSheet.GetStatValueULong(SKGunSkill.instance.shotgunKillsStatDef) / (float)Math.Max(1, SKGunSkill.instance.unlockHits);
         }
 
         public override void OnInstall() {

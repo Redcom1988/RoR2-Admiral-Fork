@@ -26,6 +26,16 @@ namespace ThinkInvisible.Admiral {
             AutoConfigFlags.None, 0f, float.MaxValue)]
         public float evilCleanseNonDoTDamage {get; private set;} = 5f;
 
+        [AutoConfigRoOSlider("{0:N2} m", 0f, 10f)]
+        [AutoConfig("Explosion radius of the Catalyzer Dart projectile.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float projectileBlastRadius {get; private set;} = 1f;
+
+        [AutoConfigRoOIntSlider("{0:N0}", 1, 100)]
+        [AutoConfig("Enemies that must be killed by the same Shocked victim to unlock Catalyzer Dart.",
+            AutoConfigFlags.DeferForever, 1, int.MaxValue)]
+        public int unlockKills {get; private set;} = 6;
+
         public override string enabledConfigDescription => "Adds the Catalyzer Dart secondary skill variant.";
         public override AutoConfigFlags enabledConfigFlags => AutoConfigFlags.DeferForever;
 
@@ -47,7 +57,7 @@ namespace ThinkInvisible.Admiral {
                 "CaptainCatalyzerProjectile", true,
                 (projPfbPfb) => {
                     projPfbPfb.GetComponent<ProjectileDamage>().damageType = DamageType.Generic;
-                    projPfbPfb.GetComponent<ProjectileImpactExplosion>().blastRadius = 1f;
+                    projPfbPfb.GetComponent<ProjectileImpactExplosion>().blastRadius = projectileBlastRadius;
                     projPfbPfb.AddComponent<MalevolentCleanseOnHit>();
                     return projPfbPfb;
                 });
@@ -58,8 +68,7 @@ namespace ThinkInvisible.Admiral {
             var desctoken = "ADMIRAL_CATALYZER_SKILL_DESC";
             var namestr = "Catalyzer Dart";
             LanguageAPI.Add(nametoken, namestr);
-            //todo: update this from config
-            LanguageAPI.Add(desctoken, "Fire a fast dart which <style=cIsHealing>catalyzes all debuffs</style>, converting them to <style=cIsDamage>damage</style>: <style=cIsDamage>300%</style> of the remaining total for DoTs, <style=cIsDamage>1x500%</style> otherwise.");
+            LanguageAPI.Add(desctoken, $"Fire a fast dart which <style=cIsHealing>catalyzes all debuffs</style>, converting them to <style=cIsDamage>damage</style>: <style=cIsDamage>{evilCleanseDoTDamage * 100f:N0}%</style> of the remaining total for DoTs, <style=cIsDamage>1x{evilCleanseNonDoTDamage * 100f:N0}%</style> otherwise.");
             
             skillDef = ScriptableObject.CreateInstance<SkillDef>();
 
@@ -94,7 +103,7 @@ namespace ThinkInvisible.Admiral {
             unlockable.achievementIcon = AdmiralPlugin.resources.LoadAsset<Sprite>("Assets/Admiral/Textures/Icons/icon_AdmiralCatalyzerSkill.png");
             ContentAddition.AddUnlockableDef(unlockable);
             LanguageAPI.Add(achiNameToken, "Captain: Hoist By Their Own Petard");
-            LanguageAPI.Add(achiDescToken, "As Captain, kill 6 other enemies by Shocking the same one.");
+            LanguageAPI.Add(achiDescToken, $"As Captain, kill {unlockKills} other enemies by Shocking the same one.");
         }
 
         public override void Install() {
@@ -180,7 +189,7 @@ namespace ThinkInvisible.Admiral {
                 var skt = shockedOrb.shockVictim.GetComponent<ShockHelper>();
                 if(skt) {
                     skt.shockKills++;
-                    if(skt.shockKills >= 6)
+                    if(skt.shockKills >= CatalyzerDartSkill.instance.unlockKills)
                         Grant();
                 }
             }

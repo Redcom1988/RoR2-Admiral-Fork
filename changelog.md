@@ -1,5 +1,25 @@
 ﻿# Admiral Changelog
 
+**3.1.0**
+
+- Game compatibility fix for newer RoR2 `Language.SetCurrentLanguage` signature.
+- Added HackingBeacon module (T.Beacon: Hacking) with cooldown, lifetime, scan radius, scan interval, hack duration, reference gold cost, and unlock duration configs.
+- Made many previously hardcoded values configurable:
+	- BeaconRebalance: drop animation grace time, expiry explosion scale.
+	- HealBeacon: heal radius, heal fraction per tick, tick interval.
+	- ShockBeacon: shock radius.
+	- EquipBeacon: ward radius, ward interval, ward buff duration, interaction energy cost.
+	- StasisBeacon: zone radius, freeze/refresh interval.
+	- ShockStatusTweaks: break-free health fraction.
+	- ShotgunRebalance: damage multiplier, spread multiplier, falloff removal toggle; description now follows pellet count and config.
+	- Valiant Blaster: reload and recovery times, max stock, projectile stats, damage, delays, recoil, charged bloom threshold, reload debuff stats, unlock hit count.
+	- Catalyzer Dart: projectile blast radius, unlock kill count; description now built from config values.
+	- Orbital Jump Pad: arc height, arc point count, impact stats, unlock thresholds; fixed unused range config so max aim distance uses it.
+	- Orbital Skills Everywhere: blocked scene list is now a config.
+- Fixed `attackSpeedAffectsReload` config not being used by Valiant Blaster.
+- Updated beacon README cooldown/lifetime order to match actual defaults.
+- Added descriptions for several previously hardcoded values.
+
 **3.0.0**
 
 - Patched for recent game and R2API updates.

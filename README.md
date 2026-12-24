@@ -1,11 +1,21 @@
-# Admiral
+# Admiral-fork
 
-A mod for Risk of Rain 2. Built with BepInEx and R2API.
+A fork of [Admiral](https://github.com/ThinkInvis/RoR2-Admiral) by **ThinkInvisible**.
 
-A sweeping overhaul for the Captain character.
+All original code, design, and content belong to ThinkInvisible. This fork adds new beacon configs, a Hacking beacon, and other config options. See `changelog.md` for the changes.
+
+Fork repository: https://github.com/Redcom1988/RoR2-Admiral-Fork
+
+## License
+
+This project is licensed under GPLv3. See `LICENSE.txt`. The license text and original copyright notices are kept from the original project.
 
 ## Installation
 
-Release builds are published to Thunderstore: https://thunderstore.io/package/ThinkInvis/Admiral/
-	
-Extract ThinkInvis-Admiral-[version].zip into your BepInEx plugins folder such that the following path exists: `[RoR2 game folder]/BepInEx/Plugins/ThinkInvis-Admiral-[version]/Admiral.dll`.
+Release builds are published to Thunderstore: https://thunderstore.io/package/ThinkInvis/Admiral/ (original mod).
+
+Extract `Admiral-fork-[version].zip` into your BepInEx plugins folder such that the following path exists: `[RoR2 game folder]/BepInEx/Plugins/Admiral-fork-[version]/Admiral-fork.dll`.
+
+A ready Thunderstore package is also made by each build: `Build/Admiral-fork-3.1.0.zip`.
+
+The fork uses a different plugin GUID and config file from the original mod, so it does not use the original mod's `.cfg` file.

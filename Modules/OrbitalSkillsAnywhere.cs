@@ -5,6 +5,11 @@ using RoR2.Skills;
 
 namespace ThinkInvisible.Admiral {
     public class OrbitalSkillsAnywhere : Module<OrbitalSkillsAnywhere> {
+        [AutoConfigRoOString()]
+        [AutoConfig("Comma-separated list of scene names (baseSceneName) where orbital skills cannot be used. Leave empty to allow them everywhere.",
+            AutoConfigFlags.None)]
+        public string blockedScenes { get; private set; } = "bazaar";
+
         Hook CUOSHook;
         public override void SetupBehavior() {
             base.SetupBehavior();
@@ -26,6 +31,14 @@ namespace ThinkInvisible.Admiral {
         }
         
 		[System.Diagnostics.CodeAnalysis.SuppressMessage("Code Quality", "IDE0060:Remove unused parameters", Justification = "Used by MonoMod.RuntimeDetour")]
-        private static bool Hook_Get_IsAvailable(CaptainOrbitalSkillDef self) => SceneCatalog.mostRecentSceneDef.baseSceneName != "bazaar";
+        private static bool Hook_Get_IsAvailable(CaptainOrbitalSkillDef self) {
+            var blocked = OrbitalSkillsAnywhere.instance.blockedScenes;
+            if(string.IsNullOrWhiteSpace(blocked)) return true;
+            var currentScene = SceneCatalog.mostRecentSceneDef.baseSceneName;
+            foreach(var sceneName in blocked.Split(',')) {
+                if(sceneName.Trim() == currentScene) return false;
+            }
+            return true;
+        }
     }
 }

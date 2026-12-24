@@ -34,6 +34,56 @@ namespace ThinkInvisible.Admiral {
             AutoConfigFlags.DeferForever)]
         public bool doubleStock { get; private set; } = true;
 
+        [AutoConfigRoOSlider("{0:N1} m", 0f, 50f)]
+        [AutoConfig("Extra peak height of the arc preview above the higher of the two terminals.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float arcPeakHeight {get; private set; } = 5f;
+
+        [AutoConfigRoOIntSlider("{0:N0}", 2, 128)]
+        [AutoConfig("Number of points used to draw the arc preview.",
+            AutoConfigFlags.DeferForever, 2, 128)]
+        public int arcPoints {get; private set; } = 32;
+
+        [AutoConfigRoOSlider("{0:N2}", 0f, 5f)]
+        [AutoConfig("Damage coefficient of the jump pad placement impact.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float impact1Damage {get; private set; } = 0.1f;
+
+        [AutoConfigRoOSlider("{0:N1} m", 0f, 20f)]
+        [AutoConfig("Blast radius of the jump pad placement impact.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float impact1Radius {get; private set; } = 5f;
+
+        [AutoConfigRoOSlider("{0:N2} s", 0f, 10f)]
+        [AutoConfig("Lifetime of the jump pad placement impact.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float impact1Lifetime {get; private set; } = 0.5f;
+
+        [AutoConfigRoOSlider("{0:N2}", 0f, 5f)]
+        [AutoConfig("Damage coefficient of the jump pad target impact.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float impact2Damage {get; private set; } = 0.05f;
+
+        [AutoConfigRoOSlider("{0:N1} m", 0f, 20f)]
+        [AutoConfig("Blast radius of the jump pad target impact.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float impact2Radius {get; private set; } = 2.5f;
+
+        [AutoConfigRoOSlider("{0:N2} s", 0f, 10f)]
+        [AutoConfig("Lifetime of the jump pad target impact.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float impact2Lifetime {get; private set; } = 0.5f;
+
+        [AutoConfigRoOSlider("{0:N0} m/s", 0f, 100f)]
+        [AutoConfig("Minimum victim speed needed to unlock Orbital Jump Pad with an Orbital Probe.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float unlockMinSpeed {get; private set; } = 20f;
+
+        [AutoConfigRoOSlider("{0:N1} m", 0f, 20f)]
+        [AutoConfig("Maximum distance from the Orbital Probe impact needed to unlock Orbital Jump Pad.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float unlockMaxDistance {get; private set; } = 4f;
+
         public override string enabledConfigDescription => "Adds the Orbital Jump Pad utility skill variant.";
         public override AutoConfigFlags enabledConfigFlags => AutoConfigFlags.DeferForever;
 
@@ -85,8 +135,7 @@ namespace ThinkInvisible.Admiral {
             var desctoken = "ADMIRAL_JUMPPAD_SKILL_DESC";
             var namestr = "Orbital Jump Pad";
             LanguageAPI.Add(nametoken, namestr);
-            //TODO: update this with config
-            LanguageAPI.Add(desctoken, "Request an Orbital Jump Pad from the <style=cIsUtility>UES Safe Travels</style>. Fire once to set the jump pad, then again to set its target (both within <style=cIsUtility>80 m</style>).");
+            LanguageAPI.Add(desctoken, $"Request an Orbital Jump Pad from the <style=cIsUtility>UES Safe Travels</style>. Fire once to set the jump pad, then again to set its target (both within <style=cIsUtility>{skillRange:N0} m</style>).");
             
             setupSkillDef = ScriptableObject.CreateInstance<SkillDef>();
 
@@ -156,7 +205,7 @@ namespace ThinkInvisible.Admiral {
                 if(!owner) return;
                 var ojph = owner.GetComponent<OrbitalJumpPadDeployTracker>();
                 if(!ojph || !ojph.lastPadBase) return;
-                var jtraj = CalculateJumpPadTrajectory(ojph.lastPadBase.transform.position, self.transform.position, 5f);
+                var jtraj = CalculateJumpPadTrajectory(ojph.lastPadBase.transform.position, self.transform.position, OrbitalJumpPadSkill.instance.arcPeakHeight);
                 if(!float.IsNaN(jtraj.Item1.y)) {
                     new MsgSetJumpPadTarget(ojph.lastPadBase, jtraj.Item1, self.transform.position).Send(R2API.Networking.NetworkDestination.Clients);
                     ojph.lastPadBase.GetComponent<ChestBehavior>().Open();
@@ -256,10 +305,10 @@ namespace ThinkInvisible.Admiral {
             lineRen.material = UnityEngine.Object.Instantiate(LegacyResourcesAPI.Load<Material>("materials/matBlueprintsOk"));
             //GameObject.Destroy(lineRenMtlSnagFrom);
             lineRen.material.SetColor("_TintColor", new Color(2f, 0.2f, 10f, 3f));
-            lineRen.positionCount = 32;
+            lineRen.positionCount = arcPoints;
             List<Keyframe> kfmArr = new List<Keyframe>();
             for(int i = 0; i < lineRen.positionCount; i++) {
-                kfmArr.Add(new Keyframe(i/32f, (1f- CommonCode.Wrap(i/8f,0f,1f))*0.875f));
+                kfmArr.Add(new Keyframe(i / (float)arcPoints, (1f- CommonCode.Wrap(i * 4f / arcPoints,0f,1f))*0.875f));
             }
             lineRen.widthCurve = new AnimationCurve{keys=kfmArr.ToArray()};
             //lineRen.startColor = new Color(0.25f, 0.01f, 2f, 0.4f);
@@ -279,18 +328,18 @@ namespace ThinkInvisible.Admiral {
         
         private GameObject ModifyAirstrike1Prefab(GameObject origPrefab) {
             var iexp = origPrefab.GetComponent<ProjectileImpactExplosion>();
-            iexp.blastDamageCoefficient = 0.1f;
-            iexp.blastRadius = 5f;
-            iexp.lifetime = 0.5f;
+            iexp.blastDamageCoefficient = impact1Damage;
+            iexp.blastRadius = impact1Radius;
+            iexp.lifetime = impact1Lifetime;
             origPrefab.AddComponent<OrbitalJumpPad1ImpactEventFlag>();
             return origPrefab;
         }
 
         private GameObject ModifyAirstrike2Prefab(GameObject origPrefab) {
             var iexp = origPrefab.GetComponent<ProjectileImpactExplosion>();
-            iexp.blastDamageCoefficient = 0.05f;
-            iexp.blastRadius = 2.5f;
-            iexp.lifetime = 0.5f;
+            iexp.blastDamageCoefficient = impact2Damage;
+            iexp.blastRadius = impact2Radius;
+            iexp.lifetime = impact2Lifetime;
             origPrefab.AddComponent<OrbitalJumpPad2ImpactEventFlag>();
             return origPrefab;
         }
@@ -328,7 +377,7 @@ namespace ThinkInvisible.Admiral {
                 jumpVolObj.GetComponent<JumpVolume>().jumpVelocity = _velocity;
                 var lRen = jumpVolObj.GetComponent<LineRenderer>();
                 if(OrbitalJumpPadSkill.instance.showArcs)
-                    lRen.SetPositions(CalculateJumpPadPoints(jumpVolObj.transform.position, _targetPos, 5f, 32));
+                    lRen.SetPositions(CalculateJumpPadPoints(jumpVolObj.transform.position, _targetPos, OrbitalJumpPadSkill.instance.arcPeakHeight, OrbitalJumpPadSkill.instance.arcPoints));
                 else
                     lRen.enabled = false;
             }
@@ -432,7 +481,7 @@ namespace ThinkInvisible.Admiral {
             if(!ast) return;
             var vel = ast.QuerySpeed();
             var projdist = (obj.damageInfo.position - obj.damageInfo.inflictor.transform.position).magnitude;
-            if(vel > 20f && projdist < 4f)
+            if(vel > OrbitalJumpPadSkill.instance.unlockMinSpeed && projdist < OrbitalJumpPadSkill.instance.unlockMaxDistance)
                 Grant();
         }
     }

@@ -33,6 +33,26 @@ namespace ThinkInvisible.Admiral {
             AutoConfigFlags.DeferForever)]
         public bool interactableLimited { get; private set; } = false;
 
+        [AutoConfigRoOSlider("{0:N0} m", 0f, 100f)]
+        [AutoConfig("Radius of the buff zone emitted by T.Beacon: Rejuvenator when UseInteractable is false.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float wardRadius { get; private set; } = 10f;
+
+        [AutoConfigRoOSlider("{0:N2} s", 0.05f, 10f)]
+        [AutoConfig("Time between buff applications of the Rejuvenator buff zone.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float wardInterval { get; private set; } = 1f;
+
+        [AutoConfigRoOSlider("{0:N2} s", 0.05f, 10f)]
+        [AutoConfig("Duration of the Stimmed buff applied by the Rejuvenator buff zone.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float wardBuffDuration { get; private set; } = 1f;
+
+        [AutoConfigRoOSlider("{0:N0}", 0f, 100f)]
+        [AutoConfig("Energy consumed per interaction with T.Beacon: Rejuvenator when UseInteractable and InteractableLimited are true.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float activationCost { get; private set; } = 33f;
+
         public override string enabledConfigDescription => "Contains config for the T.Beacon: Resupply submodule of Modules.BeaconRebalance. Replaces Beacon: Equipment.";
         public override bool managedEnable => false;
 
@@ -65,7 +85,7 @@ namespace ThinkInvisible.Admiral {
 
             LanguageAPI.Add(skillDef.skillNameToken, "T.Beacon: Rejuvenator");
             LanguageAPI.Add(skillDef.skillDescriptionToken,
-                "<style=cIsUtility>Temporary beacon</style>. <style=cIsUtility>Buff</style> all nearby allies with <style=cIsUtility>+50% skill recharge rate</style>.");
+                "<style=cIsUtility>Temporary beacon</style>. <style=cIsUtility>Buff</style> all nearby allies with increased <style=cIsUtility>skill recharge rate</style>.");
 
             ContentAddition.AddSkillDef(skillDef);
 
@@ -104,9 +124,9 @@ namespace ThinkInvisible.Admiral {
             wardDecayer.silent = true;
             var eqprestWard = chwPrefab.AddComponent<BuffWard>();
             eqprestWard.buffDef = stimmedBuff;
-            eqprestWard.buffDuration = 1f;
-            eqprestWard.radius = 10f;
-            eqprestWard.interval = 1f;
+            eqprestWard.buffDuration = wardBuffDuration;
+            eqprestWard.radius = wardRadius;
+            eqprestWard.interval = wardInterval;
             eqprestWard.rangeIndicator = indic;
 
             indic.Find("IndicatorRing").GetComponent<MeshRenderer>().material.SetColor("_TintColor", new Color(1f, 0.5f, 0f, 1f));
@@ -162,6 +182,7 @@ namespace ThinkInvisible.Admiral {
 
         public class EntStateRejuvenatorMainState : EquipmentRestockMainState {
             public override void OnEnter() {
+                activationCost = EquipBeacon.instance.activationCost;
                 base.OnEnter();
                 if(!NetworkServer.active) return;
                 if(!EquipBeacon.instance.useInteractable) {

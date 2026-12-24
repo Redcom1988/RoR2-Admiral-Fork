@@ -23,6 +23,16 @@ namespace ThinkInvisible.Admiral {
             AutoConfigFlags.DeferForever)]
         public bool removeOriginals { get; private set; } = true;
 
+        [AutoConfigRoOSlider("{0:N1} s", 0f, 15f)]
+        [AutoConfig("Time added to a beacon's lifetime to account for its drop animation.",
+            AutoConfigFlags.DeferForever, 0f, float.MaxValue)]
+        public float dropTime { get; private set; } = 4f;
+
+        [AutoConfigRoOSlider("{0:N1}", 0f, 20f)]
+        [AutoConfig("Scale of the explosion effect when a temporary beacon expires.",
+            AutoConfigFlags.None, 0f, float.MaxValue)]
+        public float expiryExplosionScale { get; private set; } = 5f;
+
 
         public override string enabledConfigDescription => "Changes all Beacon skills to have cooldown and lifetime, and replaces some variants which are incompatible with this model.";
         public override AutoConfigUpdateActionTypes enabledConfigUpdateActionTypes => AutoConfigUpdateActionTypes.InvalidateLanguage;
@@ -53,6 +63,7 @@ namespace ThinkInvisible.Admiral {
             HealBeacon.instance.Install();
             ShockBeacon.instance.Install();
             StasisBeacon.instance.Install();
+            HackingBeacon.instance.Install();
         }
 
         public override void Uninstall() {
@@ -68,13 +79,15 @@ namespace ThinkInvisible.Admiral {
             HealBeacon.instance.Uninstall();
             ShockBeacon.instance.Uninstall();
             StasisBeacon.instance.Uninstall();
+            HackingBeacon.instance.Uninstall();
         }
         
         private bool SkillIsTemporaryBeacon(SkillDef skillDef) {
             return skillDef == EquipBeacon.instance.skillDef
                 || skillDef == HealBeacon.instance.skillDef
                 || skillDef == ShockBeacon.instance.skillDef
-                || skillDef == StasisBeacon.instance.skillDef;
+                || skillDef == StasisBeacon.instance.skillDef
+                || skillDef == HackingBeacon.instance.skillDef;
         }
         private bool SkillIsTemporaryBeacon(GenericSkill skill) {
             return SkillIsTemporaryBeacon(skill.skillDef);
