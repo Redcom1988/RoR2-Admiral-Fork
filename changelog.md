@@ -1,4 +1,4 @@
-﻿# Admiral Changelog
+# Admiral Changelog
 
 **3.1.0**
 
