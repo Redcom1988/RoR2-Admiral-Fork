@@ -162,6 +162,12 @@ Configurable:
 
 The 5 latest updates are listed below. For a full changelog, see: https://github.com/Redcom1988/RoR2-Admiral-Fork/blob/master/changelog.md
 
+**3.1.1**
+
+- Fixed startup crash on current RoR2 by updating MMHOOK hooks.
+- Fixed Thunderstore manifest package name to `Admiral_Fork`.
+- Removed the UTF-8 BOM from `CHANGELOG.md`.
+
 **3.1.0**
 
 - Fork release. Adds T.Beacon: Hacking and makes many previously hardcoded values configurable. See full changelog.

@@ -16,6 +16,6 @@ Release builds are published to Thunderstore: https://thunderstore.io/package/Th
 
 Extract `Admiral-fork-[version].zip` into your BepInEx plugins folder such that the following path exists: `[RoR2 game folder]/BepInEx/Plugins/Admiral-fork-[version]/Admiral-fork.dll`.
 
-A ready Thunderstore package is also made by each build: `Build/Admiral-fork-3.1.0.zip`.
+A ready Thunderstore package is also made by each build: `Build/Admiral-fork-3.1.1.zip`.
 
 The fork uses a different plugin GUID and config file from the original mod, so it does not use the original mod's `.cfg` file.

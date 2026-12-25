@@ -5,7 +5,7 @@
 	<LangVersion>9</LangVersion>
     <AssemblyName>Admiral-fork</AssemblyName>
     <RootNamespace>Admiral</RootNamespace>
-    <ModVersion>3.1.0</ModVersion>
+    <ModVersion>3.1.1</ModVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">

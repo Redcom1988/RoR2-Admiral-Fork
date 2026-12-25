@@ -1,9 +1,13 @@
 # Admiral Changelog
 
+**3.1.1**
+
+- Fixed startup crash on current RoR2 by updating MMHOOK.RoR2 to 2026.10.8 and fixing the `Language.SetCurrentLanguage(string, bool)` and `GenericSkill.RunRecharge(float, bool)` hooks. Modules and configs now load again.
+- Fixed Thunderstore manifest package name to `Admiral_Fork`.
+- Removed the UTF-8 BOM from `CHANGELOG.md`.
+
 **3.1.0**
 
-- Game compatibility fix for newer RoR2 `Language.SetCurrentLanguage` signature.
-- Updated MMHOOK.RoR2 to 2026.10.8 and fixed hooks for `Language.SetCurrentLanguage(string, bool)` and `GenericSkill.RunRecharge(float, bool)`. This fixes a startup crash that stopped every module from loading.
 - Added HackingBeacon module (T.Beacon: Hacking) with cooldown, lifetime, scan radius, scan interval, hack duration, reference gold cost, and unlock duration configs.
 - Made many previously hardcoded values configurable:
 	- BeaconRebalance: drop animation grace time, expiry explosion scale.

@@ -12,7 +12,7 @@ namespace ThinkInvisible.Admiral {
     [BepInDependency("com.rune580.riskofoptions", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInPlugin(ModGuid, ModName, ModVer)]
     public class AdmiralPlugin:BaseUnityPlugin {
-        public const string ModVer = "3.1.0";
+        public const string ModVer = "3.1.1";
         public const string ModName = "Admiral-fork";
         public const string ModGuid = "com.Redcom1988.AdmiralFork";
         
