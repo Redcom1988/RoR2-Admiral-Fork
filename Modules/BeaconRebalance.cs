@@ -57,7 +57,7 @@ namespace ThinkInvisible.Admiral {
             On.RoR2.GenericSkill.CalculateFinalRechargeInterval += On_GSCalculateFinalRechargeInterval;
             On.RoR2.GenericSkill.RecalculateMaxStock += On_GSRecalculateMaxStock;
             On.RoR2.GenericSkill.AddOneStock += On_GSAddOneStock;
-            On.RoR2.GenericSkill.RunRecharge += On_GSRunRecharge;
+            On.RoR2.GenericSkill.RunRecharge_float_bool += On_GSRunRecharge;
             On.RoR2.GenericSkill.FixedUpdate += On_GSFixedUpdate;
             EquipBeacon.instance.Install();
             HealBeacon.instance.Install();
@@ -73,7 +73,7 @@ namespace ThinkInvisible.Admiral {
             On.RoR2.GenericSkill.CalculateFinalRechargeInterval -= On_GSCalculateFinalRechargeInterval;
             On.RoR2.GenericSkill.RecalculateMaxStock -= On_GSRecalculateMaxStock;
             On.RoR2.GenericSkill.AddOneStock -= On_GSAddOneStock;
-            On.RoR2.GenericSkill.RunRecharge -= On_GSRunRecharge;
+            On.RoR2.GenericSkill.RunRecharge_float_bool -= On_GSRunRecharge;
             On.RoR2.GenericSkill.FixedUpdate -= On_GSFixedUpdate;
             EquipBeacon.instance.Uninstall();
             HealBeacon.instance.Uninstall();
@@ -100,10 +100,10 @@ namespace ThinkInvisible.Admiral {
             isNormalRechargeRunning = false;
         }
 
-        private void On_GSRunRecharge(On.RoR2.GenericSkill.orig_RunRecharge orig, GenericSkill self, float dt) {
+        private void On_GSRunRecharge(On.RoR2.GenericSkill.orig_RunRecharge_float_bool orig, GenericSkill self, float dt, bool continuous) {
             if(SkillIsTemporaryBeacon(self) && !isNormalRechargeRunning)
                 dt *= beaconCDRInfluence;
-            orig(self,dt);
+            orig(self,dt,continuous);
         }
 
         private void On_GSAddOneStock(On.RoR2.GenericSkill.orig_AddOneStock orig, GenericSkill self) {
