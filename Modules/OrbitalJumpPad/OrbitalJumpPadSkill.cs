@@ -109,7 +109,10 @@ namespace ThinkInvisible.Admiral {
             unlockable = ScriptableObject.CreateInstance<UnlockableDef>();
             unlockable.cachedName = $"Admiral_{name}Unlockable";
             unlockable.sortScore = 200;
+            //Embedded AssetBundle sprites have no Addressables key, so the legacy direct icon field is still required.
+#pragma warning disable CS0618
             unlockable.achievementIcon = AdmiralPlugin.resources.LoadAsset<Sprite>("Assets/Admiral/Textures/Icons/icon_AdmiralJumpPadSkill.png");
+#pragma warning restore CS0618
             ContentAddition.AddUnlockableDef(unlockable);
             LanguageAPI.Add(achiNameToken, "Captain: Damn The Torpedoes");
             LanguageAPI.Add(achiDescToken, "As Captain, nail a very speedy target with an Orbital Probe.");

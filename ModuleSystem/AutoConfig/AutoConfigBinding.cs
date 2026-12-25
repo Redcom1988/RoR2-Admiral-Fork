@@ -13,13 +13,13 @@ namespace ThinkInvisible.Admiral {
         internal readonly static Dictionary<AutoConfigBinding, object> runDirtyInstances = new();
 
         internal static void CleanupDirty(bool isRunEnd) {
-            AdmiralPlugin._logger.LogDebug($"Stage ended; applying {stageDirtyInstances.Count} deferred config changes...");
+            AdmiralPlugin.LogDebug($"Stage ended; applying {stageDirtyInstances.Count} deferred config changes...");
             foreach(AutoConfigBinding k in stageDirtyInstances.Keys) {
                 k.DeferredUpdateProperty(stageDirtyInstances[k].Item1, stageDirtyInstances[k].Item2);
             }
             stageDirtyInstances.Clear();
             if(isRunEnd) {
-                AdmiralPlugin._logger.LogDebug($"Run ended; applying {runDirtyInstances.Count} deferred config changes...");
+                AdmiralPlugin.LogDebug($"Run ended; applying {runDirtyInstances.Count} deferred config changes...");
                 foreach(AutoConfigBinding k in runDirtyInstances.Keys) {
                     k.DeferredUpdateProperty(runDirtyInstances[k], true);
                 }

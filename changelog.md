@@ -1,5 +1,11 @@
 # Admiral Changelog
 
+**3.1.2**
+
+- Fixed Valiant Blaster setup crash on current RoR2 by loading projectile ghosts through `ghostPrefabAddress` when the legacy `ghostPrefab` field is empty. This also fixes the startup abort that stopped Vulcan Shotgun autofire and other modules from installing.
+- Added `[Debug] DebugLogging = true` to the mod config to turn `[Debug]` log entries on or off.
+- Cleared remaining legacy API compile warnings for unlockable icons and projectile ghosts, and pinned the GameLibs reference to 1.5.0-r.1.
+
 **3.1.1**
 
 - Fixed startup crash on current RoR2 by updating MMHOOK.RoR2 to 2026.10.8 and fixing the `Language.SetCurrentLanguage(string, bool)` and `GenericSkill.RunRecharge(float, bool)` hooks. Modules and configs now load again.

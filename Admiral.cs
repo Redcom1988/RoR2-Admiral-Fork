@@ -12,22 +12,29 @@ namespace ThinkInvisible.Admiral {
     [BepInDependency("com.rune580.riskofoptions", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInPlugin(ModGuid, ModName, ModVer)]
     public class AdmiralPlugin:BaseUnityPlugin {
-        public const string ModVer = "3.1.1";
+        public const string ModVer = "3.1.2";
         public const string ModName = "Admiral-fork";
         public const string ModGuid = "com.Redcom1988.AdmiralFork";
         
         internal static BepInEx.Logging.ManualLogSource _logger;
         internal static AssetBundle resources;
+        internal static ConfigEntry<bool> debugLogging;
 
         internal static ConfigFile cfgFile;
+        /// <summary>Writes a BepInEx debug log entry if the mod's DebugLogging config entry is enabled.</summary>
+        public static void LogDebug(string message) {
+            if(debugLogging == null || debugLogging.Value)
+                _logger.LogDebug(message);
+        }
 
         FilingDictionary<Module> allModules;
 
         public void Awake() {
             _logger = Logger;
-            _logger.LogDebug($"Admiral-fork {ModVer} ({ModGuid}) Awake");
             cfgFile = new ConfigFile(Path.Combine(Paths.ConfigPath, ModGuid + ".cfg"), true);
-            _logger.LogDebug($"Config file: {cfgFile.ConfigFilePath}");
+            debugLogging = cfgFile.Bind("Debug", "DebugLogging", true, "If true, write [Debug] log entries through BepInEx. BepInEx Logging.Disk LogLevels must allow Debug to see them in LogOutput.log.");
+            LogDebug($"Admiral-fork {ModVer} ({ModGuid}) Awake");
+            LogDebug($"Config file: {cfgFile.ConfigFilePath}");
 
             using(var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Admiral.admiral_assets")) {
                 resources = AssetBundle.LoadFromStream(stream);
@@ -41,16 +48,16 @@ namespace ThinkInvisible.Admiral {
                 shortIdentifier = "ADMF",
                 mainConfigFile = cfgFile
             });
-            _logger.LogDebug($"Initialized {allModules.Count} modules");
+            LogDebug($"Initialized {allModules.Count} modules");
 
             Module.SetupAll_PluginAwake(allModules);
-            _logger.LogDebug("SetupAll_PluginAwake complete");
+            LogDebug("SetupAll_PluginAwake complete");
         }
 
         public void Start() {
-            _logger.LogDebug($"Admiral-fork Start (loadFinished={RoR2.RoR2Application.loadFinished})");
+            LogDebug($"Admiral-fork Start (loadFinished={RoR2.RoR2Application.loadFinished})");
             Module.SetupAll_PluginStart(allModules);
-            _logger.LogDebug("Admiral-fork Start complete");
+            LogDebug("Admiral-fork Start complete");
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("CodeQuality", "IDE0051:Remove unused private members", Justification = "Used by Unity Engine.")]

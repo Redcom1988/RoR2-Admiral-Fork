@@ -162,13 +162,18 @@ Configurable:
 
 The 5 latest updates are listed below. For a full changelog, see: https://github.com/Redcom1988/RoR2-Admiral-Fork/blob/master/changelog.md
 
+**3.1.2**
+
+- Fixed Valiant Blaster setup crash on current RoR2 (projectile ghost prefab loading). This crash blocked all module setup, including Vulcan Shotgun autofire.
+- Added `[Debug] DebugLogging` config entry to toggle debug logs.
+- Cleared remaining legacy API compile warnings and pinned GameLibs to 1.5.0-r.1.
+
 **3.1.1**
 
 - Fixed startup crash on current RoR2 by updating MMHOOK hooks.
 - Fixed Thunderstore manifest package name to `Admiral_Fork`.
 - Removed the UTF-8 BOM from `CHANGELOG.md`.
 - Added BepInEx debug logging for startup, module setup, config values, and Vulcan Shotgun autofire.
-- Fixed Valiant Blaster setup crash on current RoR2 (projectile ghost prefab loading).
 
 **3.1.0**
 

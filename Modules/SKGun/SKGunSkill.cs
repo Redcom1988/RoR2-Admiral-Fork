@@ -225,7 +225,10 @@ namespace ThinkInvisible.Admiral {
                     ContentAddition.AddEffect(eff);
                     pExplosion.impactEffect = eff;
                     var pc = projPfbPfb.GetComponent<ProjectileController>();
+                    //Read the legacy direct field as a fallback; current RoR2 stores the ghost in an Addressables reference.
+#pragma warning disable CS0618
                     var sourceGhost = pc.ghostPrefab;
+#pragma warning restore CS0618
                     if(!sourceGhost && pc.ghostPrefabAddress != null && pc.ghostPrefabAddress.RuntimeKeyIsValid())
                         sourceGhost = pc.ghostPrefabAddress.LoadAssetAsync().WaitForCompletion();
                     if(sourceGhost) {
@@ -238,7 +241,10 @@ namespace ThinkInvisible.Admiral {
                         }
                         var spit = ghost.transform.Find("Spit, World");
                         if(spit) spit.localScale = Vector3.one * 0.5f;
+                        //The runtime clone has no Addressables key; assign it as the direct ghost and clear the old address.
+#pragma warning disable CS0618
                         pc.ghostPrefab = ghost;
+#pragma warning restore CS0618
                         pc.ghostPrefabAddress = null;
                     } else {
                         AdmiralPlugin._logger.LogWarning("SKGunSkill: vanilla projectile ghost prefab not found; using default ghost");
@@ -278,7 +284,10 @@ namespace ThinkInvisible.Admiral {
             unlockable = ScriptableObject.CreateInstance<UnlockableDef>();
             unlockable.cachedName = $"Admiral_{name}Unlockable";
             unlockable.sortScore = 200;
+            //Embedded AssetBundle sprites have no Addressables key, so the legacy direct icon field is still required.
+#pragma warning disable CS0618
             unlockable.achievementIcon = AdmiralPlugin.resources.LoadAsset<Sprite>("Assets/Admiral/Textures/Icons/icon_AdmiralSKGunSkill.png");
+#pragma warning restore CS0618
             ContentAddition.AddUnlockableDef(unlockable);
             LanguageAPI.Add(achiNameToken, "Captain: Well-Seasoned");
             LanguageAPI.Add(achiDescToken, $"As Captain, hit with Vulcan Shotgun {unlockHits} TOTAL times.");

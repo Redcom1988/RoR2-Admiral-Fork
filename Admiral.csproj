@@ -5,7 +5,7 @@
 	<LangVersion>9</LangVersion>
     <AssemblyName>Admiral-fork</AssemblyName>
     <RootNamespace>Admiral</RootNamespace>
-    <ModVersion>3.1.1</ModVersion>
+    <ModVersion>3.1.2</ModVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
@@ -29,7 +29,7 @@
     <PackageReference Include="R2API.Language" Version="1.1.0" />
     <PackageReference Include="R2API.Networking" Version="1.0.4" />
     <PackageReference Include="R2API.Prefab" Version="1.1.1" />
-    <PackageReference Include="RiskOfRain2.GameLibs" Version="1.4.1-r.0" />
+    <PackageReference Include="RiskOfRain2.GameLibs" Version="1.5.0-r.1" />
     <PackageReference Include="UnityEngine.Modules" Version="[2021.3.33]" />
   </ItemGroup>
 

@@ -24,12 +24,12 @@ namespace ThinkInvisible.Admiral {
         internal static void SetupModuleClass() {
             On.RoR2.Run.Start += On_RunStart;
             On.RoR2.Language.SetCurrentLanguage += Language_SetCurrentLanguage;
-            AdmiralPlugin._logger.LogDebug("Module hooks installed");
+            AdmiralPlugin.LogDebug("Module hooks installed");
         }
 
         private static void On_RunStart(On.RoR2.Run.orig_Start orig, Run self) {
             orig(self);
-            AdmiralPlugin._logger.LogDebug("Run.Start hook reached");
+            AdmiralPlugin.LogDebug("Run.Start hook reached");
             if(!NetworkServer.active) return;
             var rngGenerator = new Xoroshiro128Plus(self.seed);
             foreach(var module in _allModules)
@@ -38,7 +38,7 @@ namespace ThinkInvisible.Admiral {
 
         private static void Language_SetCurrentLanguage(On.RoR2.Language.orig_SetCurrentLanguage orig, string newCurrentLanguageName, bool forceUnloadCurrentLanguage) {
             orig(newCurrentLanguageName, forceUnloadCurrentLanguage);
-            AdmiralPlugin._logger.LogDebug($"Language changed to {newCurrentLanguageName}; refreshing module language");
+            AdmiralPlugin.LogDebug($"Language changed to {newCurrentLanguageName}; refreshing module language");
             foreach(var module in allModules) {
                 module.RefreshPermanentLanguage();
                 if(module.enabled) {
@@ -103,10 +103,10 @@ namespace ThinkInvisible.Admiral {
             }
             BindAll(modInfo.mainConfigFile, modInfo.displayName, moduleConfigName);
             foreach(var binding in bindings)
-                AdmiralPlugin._logger.LogDebug($"Config: {binding.readablePath} = {binding.cachedValue}");
+                AdmiralPlugin.LogDebug($"Config: {binding.readablePath} = {binding.cachedValue}");
             ConfigEntryChanged += (sender, args) => {
                 if(args.target.boundProperty.Name == nameof(enabled) && !args.silent)
-                    AdmiralPlugin._logger.LogDebug($"Module {name}: enabled -> {(bool)args.newValue}");
+                    AdmiralPlugin.LogDebug($"Module {name}: enabled -> {(bool)args.newValue}");
                 if(args.target.boundProperty.Name == nameof(enabled)) {
                     if((bool)args.newValue == true) {
                         Install();
@@ -216,27 +216,27 @@ namespace ThinkInvisible.Admiral {
 
         public static void SetupAll_PluginAwake(IEnumerable<Module> modulesToSetup) {
             foreach(var module in modulesToSetup) {
-                AdmiralPlugin._logger.LogDebug($"SetupConfig: {module.name}");
+                AdmiralPlugin.LogDebug($"SetupConfig: {module.name}");
                 module.SetupConfig();
             }
             foreach(var module in modulesToSetup) {
-                AdmiralPlugin._logger.LogDebug($"SetupAttributes: {module.name}");
+                AdmiralPlugin.LogDebug($"SetupAttributes: {module.name}");
                 module.SetupAttributes();
             }
             foreach(var module in modulesToSetup) {
-                AdmiralPlugin._logger.LogDebug($"SetupBehavior: {module.name}");
+                AdmiralPlugin.LogDebug($"SetupBehavior: {module.name}");
                 module.SetupBehavior();
             }
         }
 
         public static void SetupAll_PluginStart(IEnumerable<Module> modulesToSetup, bool installUnmanaged = false) {
             foreach(var module in modulesToSetup) {
-                AdmiralPlugin._logger.LogDebug($"SetupLate: {module.name}");
+                AdmiralPlugin.LogDebug($"SetupLate: {module.name}");
                 module.SetupLate();
             }
             foreach(var module in modulesToSetup) {
                 if((installUnmanaged || module.managedEnable) && module.enabled) {
-                    AdmiralPlugin._logger.LogDebug($"Install: {module.name}");
+                    AdmiralPlugin.LogDebug($"Install: {module.name}");
                     module.Install();
                 }
             }
