@@ -6,6 +6,7 @@
 - Fixed Thunderstore manifest package name to `Admiral_Fork`.
 - Removed the UTF-8 BOM from `CHANGELOG.md`.
 - Added BepInEx debug logging (`LogDebug`) for startup, module setup and installs, config values, and Vulcan Shotgun autofire state.
+- Fixed Valiant Blaster setup crash on current RoR2 by loading projectile ghosts through `ghostPrefabAddress` when the legacy `ghostPrefab` field is empty.
 
 **3.1.0**
 

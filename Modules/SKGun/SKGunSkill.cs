@@ -224,11 +224,25 @@ namespace ThinkInvisible.Admiral {
                     }
                     ContentAddition.AddEffect(eff);
                     pExplosion.impactEffect = eff;
-                    var ghost = PrefabAPI.InstantiateClone(projPfbPfb.GetComponent<ProjectileController>().ghostPrefab, "CaptainSkGunProjectileGhost", false);
-                    GameObject.Destroy(ghost.transform.Find("Mesh").GetComponent<ObjectScaleCurve>());
-                    ghost.transform.Find("Mesh").localScale = Vector3.one * 2f;
-                    ghost.transform.Find("Spit, World").localScale = Vector3.one * 0.5f;
-                    projPfbPfb.GetComponent<ProjectileController>().ghostPrefab = ghost;
+                    var pc = projPfbPfb.GetComponent<ProjectileController>();
+                    var sourceGhost = pc.ghostPrefab;
+                    if(!sourceGhost && pc.ghostPrefabAddress != null && pc.ghostPrefabAddress.RuntimeKeyIsValid())
+                        sourceGhost = pc.ghostPrefabAddress.LoadAssetAsync().WaitForCompletion();
+                    if(sourceGhost) {
+                        var ghost = PrefabAPI.InstantiateClone(sourceGhost, "CaptainSkGunProjectileGhost", false);
+                        var mesh = ghost.transform.Find("Mesh");
+                        if(mesh) {
+                            var osc = mesh.GetComponent<ObjectScaleCurve>();
+                            if(osc) GameObject.Destroy(osc);
+                            mesh.localScale = Vector3.one * 2f;
+                        }
+                        var spit = ghost.transform.Find("Spit, World");
+                        if(spit) spit.localScale = Vector3.one * 0.5f;
+                        pc.ghostPrefab = ghost;
+                        pc.ghostPrefabAddress = null;
+                    } else {
+                        AdmiralPlugin._logger.LogWarning("SKGunSkill: vanilla projectile ghost prefab not found; using default ghost");
+                    }
                     return projPfbPfb;
                 });
 
