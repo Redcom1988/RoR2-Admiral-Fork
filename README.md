@@ -6,6 +6,10 @@ All original code, design, and content belong to ThinkInvisible. This fork adds 
 
 Fork repository: https://github.com/Redcom1988/RoR2-Admiral-Fork
 
+## Debug logs
+
+The mod writes `[Debug]` entries through BepInEx for startup, module setup and installs, config values, and Vulcan Shotgun autofire state. Look in `BepInEx/LogOutput.log`. If you do not see them, set `LogLevels = All` (or add `Debug`) under `[Logging.Disk]` in `BepInEx/config/BepInEx.cfg`.
+
 ## License
 
 This project is licensed under GPLv3. See `LICENSE.txt`. The license text and original copyright notices are kept from the original project.

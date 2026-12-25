@@ -167,6 +167,7 @@ The 5 latest updates are listed below. For a full changelog, see: https://github
 - Fixed startup crash on current RoR2 by updating MMHOOK hooks.
 - Fixed Thunderstore manifest package name to `Admiral_Fork`.
 - Removed the UTF-8 BOM from `CHANGELOG.md`.
+- Added BepInEx debug logging for startup, module setup, config values, and Vulcan Shotgun autofire.
 
 **3.1.0**
 

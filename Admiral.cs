@@ -25,7 +25,9 @@ namespace ThinkInvisible.Admiral {
 
         public void Awake() {
             _logger = Logger;
+            _logger.LogDebug($"Admiral-fork {ModVer} ({ModGuid}) Awake");
             cfgFile = new ConfigFile(Path.Combine(Paths.ConfigPath, ModGuid + ".cfg"), true);
+            _logger.LogDebug($"Config file: {cfgFile.ConfigFilePath}");
 
             using(var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Admiral.admiral_assets")) {
                 resources = AssetBundle.LoadFromStream(stream);
@@ -39,12 +41,16 @@ namespace ThinkInvisible.Admiral {
                 shortIdentifier = "ADMF",
                 mainConfigFile = cfgFile
             });
+            _logger.LogDebug($"Initialized {allModules.Count} modules");
 
             Module.SetupAll_PluginAwake(allModules);
+            _logger.LogDebug("SetupAll_PluginAwake complete");
         }
 
         public void Start() {
+            _logger.LogDebug($"Admiral-fork Start (loadFinished={RoR2.RoR2Application.loadFinished})");
             Module.SetupAll_PluginStart(allModules);
+            _logger.LogDebug("Admiral-fork Start complete");
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("CodeQuality", "IDE0051:Remove unused private members", Justification = "Used by Unity Engine.")]

@@ -5,6 +5,7 @@
 - Fixed startup crash on current RoR2 by updating MMHOOK.RoR2 to 2026.10.8 and fixing the `Language.SetCurrentLanguage(string, bool)` and `GenericSkill.RunRecharge(float, bool)` hooks. Modules and configs now load again.
 - Fixed Thunderstore manifest package name to `Admiral_Fork`.
 - Removed the UTF-8 BOM from `CHANGELOG.md`.
+- Added BepInEx debug logging (`LogDebug`) for startup, module setup and installs, config values, and Vulcan Shotgun autofire state.
 
 **3.1.0**
 
